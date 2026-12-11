@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Runs every check the factory enforces. CI runs exactly this script.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+step() { printf '\n== %s\n' "$1"; }
+
+step "Rules files"
+node guardrails/check-rules-files.mjs
+
+step "Suppressions"
+node guardrails/check-suppressions.mjs
+
+step "Engine dependencies"
+node guardrails/check-engine-deps.mjs
+
+step "Engine: format"
+cargo fmt --all --check
+
+step "Engine: lint"
+cargo clippy --workspace --all-targets --locked -- -D warnings
+
+step "Engine: tests"
+cargo test --workspace --locked
+
+step "UI: types, lint, tests"
+if [ ! -d ui/node_modules ]; then
+  echo "ui/node_modules is missing. Run: npm ci --prefix ui" >&2
+  exit 1
+fi
+npm run --prefix ui check
+
+step "UI: build"
+npm run --prefix ui build
+
+printf '\nAll checks passed.\n'

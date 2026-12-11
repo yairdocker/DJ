@@ -1,0 +1,14 @@
+# Files that define or protect the rules. Changes here need the owner.
+# Keep to two forms only: "/folder/" (everything inside) or "/exact/file".
+# .claude/hooks/guard-protected-files.mjs reads this list.
+/guardrails/ @yairdocker
+/.github/ @yairdocker
+/.claude/ @yairdocker
+/check @yairdocker
+/AGENTS.md @yairdocker
+/CLAUDE.md @yairdocker
+/Cargo.toml @yairdocker
+/rust-toolchain.toml @yairdocker
+/crates/engine/clippy.toml @yairdocker
+/ui/eslint.config.js @yairdocker
+/ui/tsconfig.json @yairdocker

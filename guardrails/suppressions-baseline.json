@@ -1,0 +1,7 @@
+{
+  "rust-allow": 0,
+  "rust-ignored-test": 0,
+  "ts-suppress": 0,
+  "eslint-disable": 0,
+  "skipped-test": 0
+}
